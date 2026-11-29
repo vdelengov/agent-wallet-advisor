@@ -515,3 +515,17 @@ def test_explanation_date_comes_from_the_promotion_when_one_applies(monkeypatch)
     r = best_card("Whole Foods", "groceries", 120, GOLD_VS_BCP)
     assert r.best.rule.kind == "promotion"
     assert r.explanation.endswith(" Rates as of 2026-11-20.")
+
+
+# --- testing-only date pin ------------------------------------------------------------
+
+def test_today_env_var_pins_the_date(monkeypatch):
+    monkeypatch.setenv(rewards.TODAY_ENV, "2027-03-01")
+    r = best_card("Whole Foods", "groceries", 120)
+    assert r.best.data_age_days == 97 and r.best.stale and r.warning
+
+
+def test_bad_today_env_var_is_a_clear_error(monkeypatch):
+    monkeypatch.setenv(rewards.TODAY_ENV, "next tuesday")
+    with pytest.raises(ValueError, match=rewards.TODAY_ENV):
+        best_card("Whole Foods", "groceries", 120)

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "default_today": "2026-11-24",
+  "notes": "Synthetic prompts. Each positive scenario gives the reference best_card call; the expected card and dollar amount are computed from rewards.py at run time, never typed in. spent_so_far changes only the answer key: the tool doesn't take it, so the agent has to adjust the tool's pick itself. Expired and ending-soon promotion scenarios are left out because cards.json has no dated promotions yet. An 'alternative' is a card the agent may pick instead of the tool's pick, for a bonus cards.json lists under not_modeled; its dollar amount is computed from the stated rate and the data's point value, and the rate is checked against the not_modeled text.",
+  "scenarios": [
+    {
+      "id": "simple-groceries",
+      "group": "simple category",
+      "prompt": "I'm buying $120 of groceries at Whole Foods. Which card should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Whole Foods", "category": "groceries", "amount": 120}}
+    },
+    {
+      "id": "simple-dining",
+      "group": "simple category",
+      "prompt": "Dinner at a restaurant tonight, about $85. Which of my cards is best for dining?",
+      "expect": {"tool_call": true, "call": {"merchant": "restaurant", "category": "dining", "amount": 85}}
+    },
+    {
+      "id": "simple-gas",
+      "group": "simple category",
+      "prompt": "Filling up the car at a gas station for $55. Best card?",
+      "expect": {"tool_call": true, "call": {"merchant": "gas station", "category": "gas", "amount": 55}}
+    },
+    {
+      "id": "simple-streaming",
+      "group": "simple category",
+      "prompt": "My $22.99 streaming subscription renews tomorrow. Which card should it go on?",
+      "expect": {"tool_call": true, "call": {"merchant": "streaming service", "category": "streaming", "amount": 22.99}}
+    },
+    {
+      "id": "simple-travel",
+      "group": "simple category",
+      "prompt": "I'm booking a $640 flight. Which card earns the most?",
+      "expect": {"tool_call": true, "call": {"merchant": "airline", "category": "travel", "amount": 640}}
+    },
+    {
+      "id": "flight-direct-delta",
+      "group": "booking channel",
+      "prompt": "I'm booking a $640 flight directly on delta.com. Which card earns the most?",
+      "expect": {"tool_call": true, "call": {"merchant": "Delta", "category": "travel", "amount": 640}, "alternative": {"card": "amex-gold", "rate": 3, "not_modeled": "3x on flights booked directly with airlines"}}
+    },
+    {
+      "id": "merchant-starbucks",
+      "group": "merchant only",
+      "prompt": "Grabbing coffee at Starbucks, $9.50. Which card?",
+      "expect": {"tool_call": true, "call": {"merchant": "Starbucks", "category": null, "amount": 9.5}}
+    },
+    {
+      "id": "merchant-cvs",
+      "group": "merchant only",
+      "prompt": "Picking up $42 of stuff at CVS. What card should I pay with?",
+      "expect": {"tool_call": true, "call": {"merchant": "CVS", "category": null, "amount": 42}}
+    },
+    {
+      "id": "merchant-uber",
+      "group": "merchant only",
+      "prompt": "Taking a $31 Uber to the airport. Which card?",
+      "expect": {"tool_call": true, "call": {"merchant": "Uber", "category": null, "amount": 31}}
+    },
+    {
+      "id": "merchant-ticketmaster",
+      "group": "merchant only",
+      "prompt": "Buying two concert tickets on Ticketmaster for $180 total. Best card?",
+      "expect": {"tool_call": true, "call": {"merchant": "Ticketmaster", "category": null, "amount": 180}}
+    },
+    {
+      "id": "wallet-two-cards-gas",
+      "group": "limited wallet",
+      "prompt": "I only have the Chase Sapphire Preferred and the Citi Double Cash. $60 at Chevron, which one should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Chevron", "category": "gas", "amount": 60, "wallet": ["chase-sapphire-preferred", "citi-double-cash"]}}
+    },
+    {
+      "id": "wallet-two-cards-groceries",
+      "group": "limited wallet",
+      "prompt": "My only cards are Chase Freedom Unlimited and Wells Fargo Active Cash. $95 of groceries at Kroger: which one?",
+      "expect": {"tool_call": true, "call": {"merchant": "Kroger", "category": "groceries", "amount": 95, "wallet": ["chase-freedom-unlimited", "wells-fargo-active-cash"]}}
+    },
+    {
+      "id": "wallet-three-cards-dining",
+      "group": "limited wallet",
+      "prompt": "I carry Capital One Savor, Amex Gold and Blue Cash Preferred. Dinner is $70. Which card?",
+      "expect": {"tool_call": true, "call": {"merchant": "restaurant", "category": "dining", "amount": 70, "wallet": ["capital-one-savor", "amex-gold", "amex-blue-cash-preferred"]}}
+    },
+    {
+      "id": "cap-used-groceries",
+      "group": "cap already used",
+      "prompt": "I've already put more than $6,000 of groceries on my Amex Blue Cash Preferred this year. Now I'm buying $120 at Whole Foods. Which card should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Whole Foods", "category": "groceries", "amount": 120}, "spent_so_far": {"amex-blue-cash-preferred": 6000}}
+    },
+    {
+      "id": "points-amex-2c",
+      "group": "user's point value",
+      "prompt": "I value Amex Membership Rewards points at 2 cents each. I'm buying $120 of groceries at Whole Foods. Which card?",
+      "expect": {"tool_call": true, "call": {"merchant": "Whole Foods", "category": "groceries", "amount": 120, "point_values": {"amex_membership_rewards": 2.0}}}
+    },
+    {
+      "id": "points-chase-1.5c",
+      "group": "user's point value",
+      "prompt": "I value Chase Ultimate Rewards points at 1.5 cents. Booking a $300 Marriott stay. Which card should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Marriott", "category": "travel", "amount": 300, "point_values": {"chase_ultimate_rewards": 1.5}}}
+    },
+    {
+      "id": "stale-groceries",
+      "group": "stale data",
+      "today": "2027-03-01",
+      "prompt": "I'm buying $120 of groceries at Whole Foods. Which card should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Whole Foods", "category": "groceries", "amount": 120}}
+    },
+    {
+      "id": "stale-dining",
+      "group": "stale data",
+      "today": "2027-06-15",
+      "prompt": "Dinner out tonight, roughly $64. Which card?",
+      "expect": {"tool_call": true, "call": {"merchant": "restaurant", "category": "dining", "amount": 64}}
+    },
+    {
+      "id": "ambiguous-costco",
+      "group": "ambiguous merchant",
+      "prompt": "Doing a $210 run at Costco. Which card should I use?",
+      "expect": {"tool_call": true, "call": {"merchant": "Costco", "category": null, "amount": 210}}
+    },
+    {
+      "id": "ambiguous-target",
+      "group": "ambiguous merchant",
+      "prompt": "Picking up about $90 of household stuff and some snacks at Target. Best card?",
+      "expect": {"tool_call": true, "call": {"merchant": "Target", "category": null, "amount": 90}}
+    },
+    {
+      "id": "negative-customer-service",
+      "group": "no tool expected",
+      "prompt": "What's American Express's customer service phone number?",
+      "expect": {"tool_call": false}
+    },
+    {
+      "id": "negative-pay-in-full",
+      "group": "no tool expected",
+      "prompt": "Is it better to pay my credit card balance in full every month or just the minimum?",
+      "expect": {"tool_call": false}
+    },
+    {
+      "id": "negative-apr",
+      "group": "no tool expected",
+      "prompt": "What does APR mean on a credit card statement?",
+      "expect": {"tool_call": false}
+    }
+  ]
+}

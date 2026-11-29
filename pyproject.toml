@@ -10,6 +10,12 @@ dependencies = [
     "mcp[cli]>=2.3.0",
 ]
 
+[project.optional-dependencies]
+# Only for the agent evals in evals/ (they call the Anthropic API). The MCP server doesn't need it.
+evals = [
+    "anthropic>=2.14.0",
+]
+
 [project.scripts]
 agent-wallet-advisor = "agent_wallet_advisor.server:main"
 
@@ -19,6 +25,7 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # so tests can import the evals package
 
 [dependency-groups]
 dev = [

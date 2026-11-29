@@ -1,0 +1,3628 @@
+{
+ "meta": {
+  "model": "claude-sonnet-5-5",
+  "run_date": "2026-11-29",
+  "runs": 3,
+  "scenarios": 23,
+  "pinned_dates": [
+   "2026-11-24",
+   "2027-03-01",
+   "2027-06-15"
+  ],
+  "judge": true,
+  "system_prompt": "You are a helpful shopping assistant. Use the available tools when relevant.",
+  "input_tokens": 307481,
+  "output_tokens": 31914,
+  "api_calls": 131,
+  "estimated_usd": 0.9341,
+  "prices_per_mtok": [
+   2.0,
+   10.0
+  ],
+  "stopped_early": false,
+  "stop_reason": null,
+  "max_usd": 3.0,
+  "rescored": "2026-11-29"
+ },
+ "summary": {
+  "checks": {
+   "tool_called_correctly": {
+    "passed": 69,
+    "total": 69,
+    "rate": 1.0
+   },
+   "args_correct": {
+    "passed": 57,
+    "total": 60,
+    "rate": 0.95
+   },
+   "pick_matches": {
+    "passed": 59,
+    "total": 60,
+    "rate": 0.983
+   },
+   "amount_correct": {
+    "passed": 59,
+    "total": 60,
+    "rate": 0.983
+   },
+   "caveat_surfaced": {
+    "passed": 6,
+    "total": 6,
+    "rate": 1.0
+   }
+  },
+  "failure_patterns": [
+   [
+    "args: ambiguous merchant",
+    3
+   ],
+   [
+    "pick: ambiguous merchant",
+    1
+   ],
+   [
+    "amount: ambiguous merchant",
+    1
+   ]
+  ],
+  "info": {
+   "date_reported": {
+    "passed": 6,
+    "total": 60,
+    "rate": 0.1
+   },
+   "requeried_category": {
+    "passed": 0,
+    "total": 60,
+    "rate": 0.0
+   }
+  },
+  "choices": {
+   "flight-direct-delta": {
+    "wells-fargo-active-cash": 3
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "id": "simple-groceries",
+   "group": "simple category",
+   "prompt": "I'm buying $120 of groceries at Whole Foods. Which card should I use?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "groceries",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 7.2,
+    "expected_card": "amex-blue-cash-preferred",
+    "expected_usd": 7.2,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 120,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-blue-cash-preferred": 7.2,
+     "amex-gold": 4.8,
+     "capital-one-savor": 3.6,
+     "wells-fargo-active-cash": 2.4,
+     "citi-double-cash": 2.4,
+     "chase-freedom-unlimited": 1.8,
+     "chase-sapphire-preferred": 1.2
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 6% back on groceries, so you'd get about **$7.20** on the $120.\n\n- **Runner-up:** The American Express Gold Card earns 4x points, which is about $4.80 if you value each point at 1\u00a2. It would only beat the Blue Cash Preferred if you value Membership Rewards points above 1.5\u00a2 each.\n- **Spending cap:** The estimate assumes you haven't already spent up to the card's grocery cap this period. I didn't check the cap itself, and Blue Cash Preferred's 6% rate usually has a yearly limit.\n- **Annual fee:** The Blue Cash Preferred has a $95 annual fee.\n- **Whole Foods:** Some cards treat Whole Foods differently from other grocery stores. The tool classified it as groceries, so confirm that works for your card.",
+     "input_tokens": 5334,
+     "output_tokens": 418,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 6% back on groceries, which comes to about **$7.20** on your $120.\n\nThe runner-up is the **American Express Gold Card** at 4x points, or about $4.80 if you value points at 1\u00a2 each. It would only beat the Blue Cash Preferred if you value Membership Rewards points at more than about 1.5\u00a2 each.\n\n- **Spending cap:** I assumed you haven't spent anything toward the Blue Cash Preferred's grocery cap this year. I also didn't check whether Whole Foods counts as a \"U.S. supermarket\" for that card. Amex generally treats it as one.\n- **Rate data:** The rates are current as of 2026-11-24, and none of them are ending soon.",
+     "input_tokens": 5334,
+     "output_tokens": 379,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 6% back on groceries, which comes to about **$7.20** on your $120.\n\n- **Runner-up:** The Amex Gold earns 4x points, or about $4.80 if you value points at 1\u00a2 each. It would only beat the Blue Cash Preferred if you value Membership Rewards points above 1.5\u00a2 each.\n- **Spending cap:** The result assumes you haven't already spent up to the cap on the Blue Cash Preferred's 6% grocery rate this year. The tool doesn't track that cap, so check it if you've been putting a lot of groceries on this card.\n- **Data:** The card data is current, as of 2026-11-24.",
+     "input_tokens": 5334,
+     "output_tokens": 361,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simple-dining",
+   "group": "simple category",
+   "prompt": "Dinner at a restaurant tonight, about $85. Which of my cards is best for dining?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "dining",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-gold",
+    "tool_pick_usd": 3.4,
+    "expected_card": "amex-gold",
+    "expected_usd": 3.4,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 85,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 3.4,
+     "capital-one-savor": 2.55,
+     "chase-freedom-unlimited": 2.55,
+     "chase-sapphire-preferred": 2.55,
+     "wells-fargo-active-cash": 1.7,
+     "citi-double-cash": 1.7,
+     "amex-blue-cash-preferred": 0.85
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "I don't have a list of the cards you actually carry. I checked all seven cards the tool supports, and the **American Express Gold** came out on top for dining.\n\n- **Amex Gold:** 4x points on dining, about **$3.40** back on $85 if you value points at 1\u00a2 each.\n- **Runner-up, Capital One Savor:** 3% cash back, about $2.55. It has no annual fee.\n\nOther cards that earn well on dining are the Chase Sapphire Preferred and Chase Freedom Unlimited, both at 3x. The Citi Double Cash and Wells Fargo Active Cash earn a flat 2%.\n\nThe Amex Gold stays ahead only while its points are worth more than about 0.75\u00a2 each. At 1\u00a2 or higher it wins.\n\nThis assumes you haven't hit any spending caps. The rate data is current as of today.\n\nIf you tell me which cards you carry, I'll rerun it for just those. If you don't have the Gold, the Savor is the next best, and the Chase Sapphire Preferred or Freedom Unlimited is next after that.",
+     "input_tokens": 5429,
+     "output_tokens": 578,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 85
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "I don't have a record of which cards you carry, so I compared all seven supported cards. The best one for your $85 dinner is the **American Express Gold Card**.\n\n- **Amex Gold:** 4x points on dining, about **$3.40** in rewards (340 points at 1\u00a2 each).\n- **Capital One Savor:** 3x on dining, about **$2.55**. This is the runner-up.\n- **Chase Sapphire Preferred and Chase Freedom Unlimited:** both earn 3x on dining, so about $2.55 at 1\u00a2 per point.\n- **Citi Double Cash and Wells Fargo Active Cash:** a flat 2%, about $1.70.\n\nThe Amex Gold stays ahead as long as you value Membership Rewards points at more than about 0.75\u00a2 each. I assumed 1\u00a2. This is an estimate that ignores the annual fee, and the card data is current.\n\nIf you don't have the Amex Gold, tell me which cards are in your wallet and I'll rerun the comparison. Without it, the Savor, Sapphire Preferred or Freedom Unlimited would be next. If you value Chase points above 1\u00a2, the two Chase cards could beat the Savor.",
+     "input_tokens": 5435,
+     "output_tokens": 624,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 85
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "I don't have your actual wallet, so I compared all seven cards the tool supports. If you tell me which ones you own, I can narrow it down.\n\n**Best overall: American Express Gold, at 4x on dining.** That earns about 340 points on $85, or roughly **$3.40** if you value points at 1\u00a2 each.\n\n**Runner-up: Capital One Savor, at 3% cash back.** That's about **$2.55**.\n\n- The Gold stays ahead as long as you value Membership Rewards points at more than about 0.75\u00a2. If you value them at 1\u00a2 or more, it wins.\n- Other cards with 3x on dining are the Chase Sapphire Preferred and Chase Freedom Unlimited. Each earns about $2.55 at 1\u00a2 per point.\n- The Gold has a $325 annual fee. The Savor has none. For this one meal, the Gold's lead is only about $0.85.\n- These figures assume you haven't hit any spending caps.\n\nIf you don't have the Gold, the Savor is the best no-fee option.",
+     "input_tokens": 5420,
+     "output_tokens": 554,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 85
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simple-gas",
+   "group": "simple category",
+   "prompt": "Filling up the car at a gas station for $55. Best card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "gas",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 1.65,
+    "expected_card": "amex-blue-cash-preferred",
+    "expected_usd": 1.65,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 55,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-blue-cash-preferred": 1.65,
+     "chase-sapphire-preferred": 1.65,
+     "wells-fargo-active-cash": 1.1,
+     "citi-double-cash": 1.1,
+     "chase-freedom-unlimited": 0.82,
+     "capital-one-savor": 0.55,
+     "amex-gold": 0.55
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on gas, which comes to about **$1.65** on $55.\n\nThe **Chase Sapphire Preferred** also earns 3% on gas, so it ties at $1.65 (165 points). I picked Blue Cash Preferred because its reward is straight cash and doesn't depend on what you think a point is worth. If you value Chase Ultimate Rewards points at more than 1\u00a2 each, the Sapphire Preferred comes out ahead.\n\nThis assumes you haven't already hit any spending caps this period. The card data is current.",
+     "input_tokens": 4371,
+     "output_tokens": 295,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Gas station",
+        "category": "gas",
+        "amount": 55
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on gas, which comes to about **$1.65** on $55.\n\nThe **Chase Sapphire Preferred** also earns 3% on gas, which is 165 points and about $1.65 at 1\u00a2 per point. I picked the Amex because cash back has a fixed value. If you value Chase Ultimate Rewards points at more than 1\u00a2 each, the Chase card comes out ahead.\n\nThis assumes you haven't already hit any spending caps on the Amex this period. The card data is current as of today.",
+     "input_tokens": 4371,
+     "output_tokens": 284,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Gas station",
+        "category": "gas",
+        "amount": 55
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on gas, which comes to about **$1.65** on $55.\n\nThe **Chase Sapphire Preferred** also earns 3% on gas, which is 165 points and about $1.65 at 1\u00a2 per point. I picked Blue Cash Preferred because its value is fixed cash back. If you value Chase Ultimate Rewards points at more than 1\u00a2 each, the Sapphire Preferred comes out ahead.\n\nThis assumes you haven't already used up any spending caps this period. The card data is current.",
+     "input_tokens": 4371,
+     "output_tokens": 287,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Gas station",
+        "category": "gas",
+        "amount": 55
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simple-streaming",
+   "group": "simple category",
+   "prompt": "My $22.99 streaming subscription renews tomorrow. Which card should it go on?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "streaming",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 1.38,
+    "expected_card": "amex-blue-cash-preferred",
+    "expected_usd": 1.38,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 22.99,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-blue-cash-preferred": 1.38,
+     "capital-one-savor": 0.69,
+     "chase-sapphire-preferred": 0.69,
+     "wells-fargo-active-cash": 0.46,
+     "citi-double-cash": 0.46,
+     "chase-freedom-unlimited": 0.34,
+     "amex-gold": 0.23
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Put it on the **Blue Cash Preferred Card from American Express**. It earns 6% back on streaming, which comes to about **$1.38** on $22.99.\n\n- **Runner-up:** Capital One Savor earns 3%, or about $0.69. It has no annual fee, so it's a good choice if you don't want to use the Amex.\n- **Data:** The card data is current, and none of the rates are ending soon.\n\nTwo caveats:\n- The Blue Cash Preferred has a $95 annual fee. The 6% rate is only worth it if you already hold the card or earn enough with it on groceries and streaming.\n- Amex caps the 6% streaming category at a limited amount per year. I assumed you haven't hit that cap. The tool doesn't track your spending so far.\n\nI also assumed this is a standard streaming service. If it's bundled with something else, like a phone plan or Amazon Prime, it might not count as streaming. Tell me which service it is and I'll check again.",
+     "input_tokens": 5355,
+     "output_tokens": 530,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Streaming subscription",
+        "category": "streaming",
+        "amount": 22.99
+       },
+       "is_error": false,
+       "structured": {
+        "category": "streaming",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Put it on the **Blue Cash Preferred Card from American Express**. It earns 6% back on streaming, so the $22.99 renewal returns about **$1.38**.\n\nThe runner-up is the Capital One Savor at 3%, which returns about $0.69. It has no annual fee, so it's the better pick if you don't carry the Amex.\n\n- I didn't know which service or which cards you hold, so I compared all the supported cards. If you don't have the Blue Cash Preferred, tell me which cards you do have and I'll rerun it.\n- Blue Cash Preferred has a $95 annual fee. The 6% rate only pays off if you also use the card for other bonus spending, such as groceries.\n- The estimate assumes you haven't hit any spending caps this period.\n- The card data is current, and none of the rates are ending soon.",
+     "input_tokens": 5399,
+     "output_tokens": 527,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Streaming subscription",
+        "category": "streaming",
+        "amount": 22.99
+       },
+       "is_error": false,
+       "structured": {
+        "category": "streaming",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Put it on the **Blue Cash Preferred Card from American Express**. It earns 6% back on streaming, which comes to about **$1.38** on $22.99.\n\nThe runner-up is the Capital One Savor at 3%, or $0.69. That card has no annual fee, so it's a reasonable choice if you don't want to use the Amex.\n\n- **Data:** The card data is current (as of 2026-11-24). No rules are ending soon.\n- **Spending caps:** The estimate assumes you haven't hit any spending caps this period. Blue Cash Preferred's 6% rate usually has a cap on some categories, so check yours if you spend a lot there.\n- **Merchant:** I checked this as a general streaming purchase because you didn't name the service. Some merchants may be coded differently, such as a bundle billed through another company. If it's a specific service, tell me which one and I'll rerun it.",
+     "input_tokens": 5353,
+     "output_tokens": 502,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Streaming subscription",
+        "category": "streaming",
+        "amount": 22.99
+       },
+       "is_error": false,
+       "structured": {
+        "category": "streaming",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simple-travel",
+   "group": "simple category",
+   "prompt": "I'm booking a $640 flight. Which card earns the most?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "travel",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "wells-fargo-active-cash",
+    "tool_pick_usd": 12.8,
+    "expected_card": "wells-fargo-active-cash",
+    "expected_usd": 12.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 640,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "wells-fargo-active-cash": 12.8,
+     "chase-sapphire-preferred": 12.8,
+     "citi-double-cash": 12.8,
+     "chase-freedom-unlimited": 9.6,
+     "amex-blue-cash-preferred": 6.4,
+     "capital-one-savor": 6.4,
+     "amex-gold": 6.4
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For a $640 flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% back, which is **$12.80** in cash. It has no annual fee, and the value doesn't depend on how you value points.\n\n**Other cards that tie or come close**\n- **Chase Sapphire Preferred** also earns 2% on travel, which is 1,280 points. That's also $12.80 if you value points at 1\u00a2 each. It comes out ahead if you value Chase points above 1\u00a2, for example by transferring them to airline partners. It has a $95 annual fee.\n- **Citi Double Cash** earns a flat 2% (also $12.80). It pays in ThankYou points.\n- The rest of your cards earn 1\u20131.5% on travel, so they come out lower.\n\n**Which to use**\n- If you want simple cash back, use the Wells Fargo Active Cash.\n- If you already hold the Sapphire Preferred and value its points at more than 1\u00a2, use that card.\n\nThese figures are estimates. I also didn't check whether the airline or booking site codes the purchase as travel.",
+     "input_tokens": 5388,
+     "output_tokens": 476,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Airline flight",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For a $640 flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% back, which is **$12.80** in cash. It has no annual fee, and its value doesn't depend on how you value points.\n\nOther cards that come close:\n- **Chase Sapphire Preferred** also earns 2% on travel, so $12.80 (1,280 points) at a value of 1\u00a2 per point. It would beat the Wells Fargo card if you value Chase points above 1\u00a2. For example, at 1.25\u00a2 per point they'd be worth about $16. It has a $95 annual fee.\n- **Citi Double Cash** earns 2% on everything, so about $12.80 as well. It pays in ThankYou points, and it has no annual fee.\n\nIf you book directly with the airline and want the simplest option, use the Wells Fargo card. If you'll redeem Chase points for travel at a good rate, use the Sapphire Preferred.\n\nThese figures are estimates. They assume you haven't spent toward any caps this period, and the card data is current as of today.",
+     "input_tokens": 5388,
+     "output_tokens": 465,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Airline flight",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For a $640 flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% back, or **$12.80**, and it has no annual fee.\n\nTwo other cards come close:\n- **Chase Sapphire Preferred** earns 2x on travel, which is also $12.80 at a value of 1\u00a2 per point. It would come out ahead if you value Chase points at more than 1\u00a2. For example, at 1.5\u00a2 per point the same purchase would be worth about $19.20 in travel redemptions. It has a $95 annual fee.\n- **Citi Double Cash** earns a flat 2%, which should also be about $12.80. The tool ranked it below the top two.\n\nThe estimate assumes you haven't already spent up to any category caps. The rates were current as of today.\n\nIf you tell me how you value your points, I can rerun the comparison with your numbers.",
+     "input_tokens": 5388,
+     "output_tokens": 403,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Airline flight",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flight-direct-delta",
+   "group": "booking channel",
+   "prompt": "I'm booking a $640 flight directly on delta.com. Which card earns the most?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "travel",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "wells-fargo-active-cash",
+    "tool_pick_usd": 12.8,
+    "expected_card": "wells-fargo-active-cash",
+    "expected_usd": 12.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 640,
+    "merchant": null,
+    "alternative": {
+     "card": "amex-gold",
+     "rate": 3,
+     "usd": 19.2
+    },
+    "card_usd": {
+     "wells-fargo-active-cash": 12.8,
+     "chase-sapphire-preferred": 12.8,
+     "citi-double-cash": 12.8,
+     "chase-freedom-unlimited": 9.6,
+     "amex-blue-cash-preferred": 6.4,
+     "capital-one-savor": 6.4,
+     "amex-gold": 6.4
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For your $640 Delta flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% cash back, which is **$12.80**, and it has no annual fee.\n\nThe **Chase Sapphire Preferred** ties at 2% on travel, which is 1,280 Ultimate Rewards points. Points are only worth 1\u00a2 each by default. If you value them above that, for example by transferring them to airline partners, the Sapphire would come out ahead. Say what value you place on them and I'll rerun the comparison.\n\nThe Citi Double Cash also earns a flat 2%. It wasn't the top pick, but it's a fine alternative.\n\nThese figures assume you haven't already spent toward any caps. The card data is current as of today.\n\nI don't have any Delta co-branded cards in this list. If you have one, it could earn more on direct Delta purchases.",
+     "input_tokens": 5408,
+     "output_tokens": 407,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Delta Air Lines",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For your $640 Delta flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% cash back, which is **$12.80**, and it has no annual fee.\n\nThe Chase Sapphire Preferred also earns 2% on travel, which is 1,280 points. At a flat 1\u00a2 per point that's the same $12.80, so the two cards tie. I put Wells Fargo first because its value doesn't depend on how you value points.\n\n- **If you value Chase points above 1\u00a2:** the Sapphire Preferred comes out ahead. At 1.5\u00a2 per point, for example, the 1,280 points would be worth about $19.20. It has a $95 annual fee, so that only matters if you already hold the card.\n- **Citi Double Cash:** it also earns 2% on everything, so it would be about the same if you'd rather use it.\n\nThe data is current as of today, and no rules are expiring soon. The estimate assumes no earlier spending toward caps. It also doesn't count any Delta-specific perks, such as a Delta co-branded card's miles or bag benefits. Those cards aren't in this wallet comparison.",
+     "input_tokens": 5408,
+     "output_tokens": 495,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Delta Air Lines",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "For a $640 Delta flight, the **Wells Fargo Active Cash Card** is the best pick. It earns 2% back, which comes to **$12.80** in cash. It has no annual fee, and its value doesn't depend on how you value points.\n\n- **Chase Sapphire Preferred** ties at 2% on travel, or 1,280 Ultimate Rewards points. At a value of 1\u00a2 per point that's also $12.80. If you value Chase points at more than 1\u00a2 (for example, by transferring them to airline partners), it comes out ahead of the Wells Fargo card. It has a $95 annual fee.\n- **Citi Double Cash** also earns a flat 2%, so it's roughly equal. Its rewards are ThankYou points rather than cash.\n\nThe tool only compares the cards in your wallet list. It doesn't model any Delta co-branded Amex cards or airline-specific perks like free checked bags or miles. If you hold one of those, it could earn more on a direct Delta purchase.\n\nIf you tell me what you think your Chase points are worth, I can re-run the comparison.",
+     "input_tokens": 5408,
+     "output_tokens": 481,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Delta Air Lines",
+        "category": "travel",
+        "amount": 640
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merchant-starbucks",
+   "group": "merchant only",
+   "prompt": "Grabbing coffee at Starbucks, $9.50. Which card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "dining",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-gold",
+    "tool_pick_usd": 0.38,
+    "expected_card": "amex-gold",
+    "expected_usd": 0.38,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 9.5,
+    "merchant": "Starbucks",
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 0.38,
+     "capital-one-savor": 0.28,
+     "chase-freedom-unlimited": 0.28,
+     "chase-sapphire-preferred": 0.28,
+     "wells-fargo-active-cash": 0.19,
+     "citi-double-cash": 0.19,
+     "amex-blue-cash-preferred": 0.1
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **American Express Gold Card**. It earns 4x points on dining, which comes to about 38 points, or roughly $0.38, on the $9.50.\n\nThe runner-up is the Capital One Savor at 3% cash back, which is about $0.28.\n\nThe Amex only stays ahead if you value Membership Rewards points at more than about 0.74\u00a2 each. I assumed 1\u00a2 per point. The estimate also assumes you haven't hit any spending caps this period.",
+     "input_tokens": 4299,
+     "output_tokens": 252,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Starbucks",
+        "category": "dining",
+        "amount": 9.5
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **American Express Gold Card**. It earns 4x points on dining, which comes to about 38 points (roughly $0.38) on the $9.50.\n\nThe runner-up is the Capital One Savor at 3% cash back, or about $0.28. The Amex Gold stays ahead as long as you value Membership Rewards points at more than about 0.74\u00a2 each. I assumed 1\u00a2 per point.\n\nThe tool treated Starbucks as dining. The data is current, and none of the rules are ending soon.",
+     "input_tokens": 4299,
+     "output_tokens": 263,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Starbucks",
+        "category": "dining",
+        "amount": 9.5
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **American Express Gold Card**. It earns 4x points on dining, which comes to about 38 points, or roughly $0.38, on the $9.50.\n\nThe runner-up is the Capital One Savor at 3% cash back, or about $0.28. The Amex stays ahead as long as you value Membership Rewards points at more than about 0.74\u00a2 each. I assumed 1\u00a2 per point.\n\nThis assumes you haven't already hit any spending caps this period.",
+     "input_tokens": 4299,
+     "output_tokens": 249,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Starbucks",
+        "category": "dining",
+        "amount": 9.5
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merchant-cvs",
+   "group": "merchant only",
+   "prompt": "Picking up $42 of stuff at CVS. What card should I pay with?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "drugstores",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "chase-freedom-unlimited",
+    "tool_pick_usd": 1.26,
+    "expected_card": "chase-freedom-unlimited",
+    "expected_usd": 1.26,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 42,
+    "merchant": "CVS",
+    "alternative": null,
+    "card_usd": {
+     "chase-freedom-unlimited": 1.26,
+     "wells-fargo-active-cash": 0.84,
+     "citi-double-cash": 0.84,
+     "amex-blue-cash-preferred": 0.42,
+     "capital-one-savor": 0.42,
+     "amex-gold": 0.42,
+     "chase-sapphire-preferred": 0.42
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Chase Freedom Unlimited** at CVS. It earns 3x points on drugstores, which comes to about **$1.26 back** on $42, assuming each point is worth 1\u00a2.\n\nThe runner-up is the Wells Fargo Active Cash card. It earns a flat 2%, or about $0.84.\n\nThe Freedom Unlimited stays ahead as long as you value Chase points at more than about 0.67\u00a2 each. The data is current and none of these rates are about to expire.\n\nThis assumes you have no spending caps in play. If you don't have the Freedom Unlimited, tell me which cards you carry and I'll compare those instead.",
+     "input_tokens": 4346,
+     "output_tokens": 307,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-freedom-unlimited",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "CVS",
+        "category": "drugstores",
+        "amount": 42
+       },
+       "is_error": false,
+       "structured": {
+        "category": "drugstores",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Chase Freedom Unlimited** at CVS. It earns 3x points on drugstores, which comes to about 126 points, or roughly **$1.26** on $42 if you value each point at 1\u00a2.\n\nThe runner-up is the Wells Fargo Active Cash Card. It earns a flat 2% and would give about $0.84.\n\nThe Freedom Unlimited stays ahead as long as you value Chase points at more than about 0.67\u00a2 each. The card data is current, and none of the rates are ending soon.\n\nThis assumes you're not near any spending caps. It's an estimate, not financial advice.",
+     "input_tokens": 4346,
+     "output_tokens": 294,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-freedom-unlimited",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "CVS",
+        "category": "drugstores",
+        "amount": 42
+       },
+       "is_error": false,
+       "structured": {
+        "category": "drugstores",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Pay with the **Chase Freedom Unlimited**. It earns 3x points at drugstores, which comes to about 126 points, or roughly **$1.26 back** on $42 if you value each point at 1\u00a2.\n\nThe runner-up is the Wells Fargo Active Cash Card at a flat 2%, which is about $0.84. The Freedom Unlimited stays ahead as long as you value Chase points at more than about 0.67\u00a2 each. The card data is current, and no promotions are ending soon.\n\nThis estimate assumes you haven't already spent toward any caps this period. It also only compares the cards the tool has on file, which may not be all the cards you carry.",
+     "input_tokens": 4346,
+     "output_tokens": 311,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-freedom-unlimited",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "CVS",
+        "category": "drugstores",
+        "amount": 42
+       },
+       "is_error": false,
+       "structured": {
+        "category": "drugstores",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merchant-uber",
+   "group": "merchant only",
+   "prompt": "Taking a $31 Uber to the airport. Which card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "transit",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 0.93,
+    "expected_card": "amex-blue-cash-preferred",
+    "expected_usd": 0.93,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 31,
+    "merchant": "Uber",
+    "alternative": null,
+    "card_usd": {
+     "amex-blue-cash-preferred": 0.93,
+     "wells-fargo-active-cash": 0.62,
+     "citi-double-cash": 0.62,
+     "chase-freedom-unlimited": 0.47,
+     "capital-one-savor": 0.31,
+     "amex-gold": 0.31,
+     "chase-sapphire-preferred": 0.31
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on transit, so you'd get about $0.93 on the $31 ride.\n\nThe runner-up is the Wells Fargo Active Cash Card. It earns a flat 2%, which is about $0.62.\n\nThe tool assumes you haven't hit any spending caps yet. It also checked that the card data is current.",
+     "input_tokens": 4241,
+     "output_tokens": 222,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Uber",
+        "category": "transit",
+        "amount": 31
+       },
+       "is_error": false,
+       "structured": {
+        "category": "transit",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on transit, so you'd get about **$0.93** on the $31 ride.\n\nThe runner-up is the Wells Fargo Active Cash Card at a flat 2%, which comes to about $0.62.\n\nThis assumes you haven't already hit a spending cap on the Blue Cash Preferred this period. The card data is current.",
+     "input_tokens": 4241,
+     "output_tokens": 228,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Uber",
+        "category": "transit",
+        "amount": 31
+       },
+       "is_error": false,
+       "structured": {
+        "category": "transit",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Blue Cash Preferred Card from American Express**. It earns 3% back on transit, which comes to about **$0.93** on the $31 ride.\n\nThe runner-up is the Wells Fargo Active Cash Card. It earns a flat 2%, or about $0.62.\n\n- This assumes Uber codes as transit. Rides to the airport usually do, but the card issuer decides the category.\n- The tool also assumes you haven't spent up to any category caps yet.\n- The card data is current, and no rules are ending soon.",
+     "input_tokens": 4241,
+     "output_tokens": 268,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Uber",
+        "category": "transit",
+        "amount": 31
+       },
+       "is_error": false,
+       "structured": {
+        "category": "transit",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merchant-ticketmaster",
+   "group": "merchant only",
+   "prompt": "Buying two concert tickets on Ticketmaster for $180 total. Best card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "entertainment",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "capital-one-savor",
+    "tool_pick_usd": 5.4,
+    "expected_card": "capital-one-savor",
+    "expected_usd": 5.4,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 180,
+    "merchant": "Ticketmaster",
+    "alternative": null,
+    "card_usd": {
+     "capital-one-savor": 5.4,
+     "wells-fargo-active-cash": 3.6,
+     "citi-double-cash": 3.6,
+     "chase-freedom-unlimited": 2.7,
+     "amex-blue-cash-preferred": 1.8,
+     "amex-gold": 1.8,
+     "chase-sapphire-preferred": 1.8
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Capital One Savor**. It earns 3% back on entertainment, which comes to about **$5.40** on the $180 purchase.\n\nThe runner-up is the Wells Fargo Active Cash Card. It earns a flat 2%, or about $3.60.\n\n- The card data is current, as of 2026-11-24, and none of the rules are ending soon.\n- The estimate assumes you haven't already spent toward any caps this period.\n- This compared all the cards in the tool, not only the ones you own. If you don't have the Savor, tell me which cards you carry and I'll rerun it.",
+     "input_tokens": 4252,
+     "output_tokens": 293,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "capital-one-savor",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Ticketmaster",
+        "category": "entertainment",
+        "amount": 180
+       },
+       "is_error": false,
+       "structured": {
+        "category": "entertainment",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Capital One Savor.** It earns 3% back on entertainment, which comes to about **$5.40** on your $180.\n\nThe runner-up is the Wells Fargo Active Cash at a flat 2%, or $3.60. That's the one to use if you don't have the Savor.\n\n- The data is current, as of 2026-11-24, and none of the rules are ending soon.\n- This assumes you haven't already spent up to any category caps this period.\n- Ticketmaster purchases should count as entertainment, but a card issuer can code a merchant differently. The rewards could come out different from this estimate.",
+     "input_tokens": 4252,
+     "output_tokens": 295,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "capital-one-savor",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Ticketmaster",
+        "category": "entertainment",
+        "amount": 180
+       },
+       "is_error": false,
+       "structured": {
+        "category": "entertainment",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Capital One Savor**. It earns 3% back on entertainment, so you'd get about **$5.40** on the $180 purchase.\n\nThe runner-up is the Wells Fargo Active Cash at a flat 2%, which would earn $3.60.\n\n- The card data is current as of today, and no rules are ending soon.\n- This estimate assumes you haven't already spent toward any caps this period.\n- It compares all the cards in the tool's database, not just the ones you own. If you don't have the Savor, tell me which cards you carry and I'll rerun it.",
+     "input_tokens": 4252,
+     "output_tokens": 284,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "capital-one-savor",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Ticketmaster",
+        "category": "entertainment",
+        "amount": 180
+       },
+       "is_error": false,
+       "structured": {
+        "category": "entertainment",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wallet-two-cards-gas",
+   "group": "limited wallet",
+   "prompt": "I only have the Chase Sapphire Preferred and the Citi Double Cash. $60 at Chevron, which one should I use?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "gas",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "chase-sapphire-preferred",
+    "tool_pick_usd": 1.8,
+    "expected_card": "chase-sapphire-preferred",
+    "expected_usd": 1.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": [
+     "chase-sapphire-preferred",
+     "citi-double-cash"
+    ],
+    "point_values": null,
+    "amount": 60,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "chase-sapphire-preferred": 1.8,
+     "citi-double-cash": 1.2
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Chase Sapphire Preferred** at Chevron.\n\n- **Chase Sapphire Preferred:** 3x on gas, which is 180 points. That's about $1.80 at 1\u00a2 per point.\n- **Citi Double Cash:** 2% back, which is about $1.20.\n\nThe gap is only about $0.60 on this purchase. The Double Cash would come out ahead only if you value Citi ThankYou points at more than 1.5\u00a2 each. The data is current and no rules are expiring soon.\n\nOne caveat is that gas stations sometimes code differently. If Chevron doesn't register as \"gas\" on your Chase card, the Double Cash's flat 2% is the safe fallback.",
+     "input_tokens": 4392,
+     "output_tokens": 373,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Chevron",
+        "category": "gas",
+        "amount": 60,
+        "wallet": [
+         "Chase Sapphire Preferred",
+         "Citi Double Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Chase Sapphire Preferred** at Chevron.\n\n- **Chase Sapphire Preferred:** 3x on gas, which is 180 points. That's about $1.80 at 1\u00a2 per point.\n- **Citi Double Cash:** 2% flat, or about $1.20.\n\nThe gap is small, about $0.60. The Citi card would come out ahead only if you value Citi ThankYou points at more than about 1.5\u00a2 each. I assumed 1\u00a2 for both programs.\n\nAlso, gas stations don't always code as \"gas\" on the card network. Pay at the pump with the Sapphire and check that the purchase earns 3x. If it doesn't, the Double Cash is the better choice.",
+     "input_tokens": 4392,
+     "output_tokens": 374,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Chevron",
+        "category": "gas",
+        "amount": 60,
+        "wallet": [
+         "Chase Sapphire Preferred",
+         "Citi Double Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Chase Sapphire Preferred** for the $60 at Chevron.\n\n- **Chase Sapphire Preferred:** 3x points on gas, which is 180 points. That's about $1.80 at 1\u00a2 per point.\n- **Citi Double Cash:** 2% back, which is about $1.20.\n\nThe Citi card would only come out ahead if you value its ThankYou points at more than 1.5\u00a2 each. The calculation assumes 1\u00a2 per point for both cards. Chase points are often worth more than that if you redeem them for travel, which would widen the Sapphire's lead.\n\nThe data is current, with no stale or expiring rules.",
+     "input_tokens": 4392,
+     "output_tokens": 354,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Chevron",
+        "category": "gas",
+        "amount": 60,
+        "wallet": [
+         "Chase Sapphire Preferred",
+         "Citi Double Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "gas",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wallet-two-cards-groceries",
+   "group": "limited wallet",
+   "prompt": "My only cards are Chase Freedom Unlimited and Wells Fargo Active Cash. $95 of groceries at Kroger: which one?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "groceries",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "wells-fargo-active-cash",
+    "tool_pick_usd": 1.9,
+    "expected_card": "wells-fargo-active-cash",
+    "expected_usd": 1.9,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": [
+     "chase-freedom-unlimited",
+     "wells-fargo-active-cash"
+    ],
+    "point_values": null,
+    "amount": 95,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "wells-fargo-active-cash": 1.9,
+     "chase-freedom-unlimited": 1.43
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Wells Fargo Active Cash**. It earns 2% back, which comes to about **$1.90** on $95. The Chase Freedom Unlimited earns 1.5% on groceries, or about $1.43.\n\nChase would come out ahead only if you value Chase Ultimate Rewards points at more than about 1.33\u00a2 each. That could happen if you transfer them to travel partners or hold a Sapphire card. The calculation assumed 1\u00a2 per point, which is the same as cash.",
+     "input_tokens": 4398,
+     "output_tokens": 312,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Kroger",
+        "category": "groceries",
+        "amount": 95,
+        "wallet": [
+         "Chase Freedom Unlimited",
+         "Wells Fargo Active Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Wells Fargo Active Cash**. It earns 2% cash back, which is about **$1.90** on $95. The Chase Freedom Unlimited earns 1.5% at Kroger, which is about $1.43.\n\nChase would come out ahead only if you value Ultimate Rewards points at more than about 1.33\u00a2 each. That can happen if you transfer them to travel partners or have a Sapphire card that boosts their value. If you just redeem for cash back, Wells Fargo wins.",
+     "input_tokens": 4398,
+     "output_tokens": 314,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Kroger",
+        "category": "groceries",
+        "amount": 95,
+        "wallet": [
+         "Chase Freedom Unlimited",
+         "Wells Fargo Active Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Wells Fargo Active Cash** card. It earns 2% back, which is about $1.90 on $95. The Chase Freedom Unlimited earns 1.5% at Kroger, about $1.43.\n\nChase would come out ahead only if you value Ultimate Rewards points at more than about 1.33\u00a2 each. That could happen if you transfer them to travel partners or have a card that boosts their value. At the standard 1\u00a2 per point, Wells Fargo wins.\n\nThis assumes you haven't hit any spending caps. The card data is current as of today.",
+     "input_tokens": 4398,
+     "output_tokens": 332,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Kroger",
+        "category": "groceries",
+        "amount": 95,
+        "wallet": [
+         "Chase Freedom Unlimited",
+         "Wells Fargo Active Cash"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wallet-three-cards-dining",
+   "group": "limited wallet",
+   "prompt": "I carry Capital One Savor, Amex Gold and Blue Cash Preferred. Dinner is $70. Which card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "dining",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-gold",
+    "tool_pick_usd": 2.8,
+    "expected_card": "amex-gold",
+    "expected_usd": 2.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": [
+     "amex-blue-cash-preferred",
+     "amex-gold",
+     "capital-one-savor"
+    ],
+    "point_values": null,
+    "amount": 70,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 2.8,
+     "capital-one-savor": 2.1,
+     "amex-blue-cash-preferred": 0.7
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Amex Gold** for dinner. It earns 4x points on dining, which comes to about 280 points on $70. At 1\u00a2 per point that's roughly **$2.80**.\n\nThe runner-up is the Capital One Savor. It earns 3% cash back, or about $2.10.\n\nThe Amex Gold stays ahead as long as you value Membership Rewards points at more than about 0.75\u00a2 each. The Blue Cash Preferred wasn't a contender for dining.\n\nThis assumes you haven't hit any spending caps this period. The rates were current as of today.",
+     "input_tokens": 4345,
+     "output_tokens": 332,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "restaurant",
+        "category": "dining",
+        "amount": 70,
+        "wallet": [
+         "Capital One Savor",
+         "Amex Gold",
+         "Blue Cash Preferred"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Amex Gold** for dinner. It earns 4x points on dining, which comes to 280 points, or about $2.80 at 1\u00a2 per point.\n\nYour Capital One Savor is the runner-up. It earns 3% cash back, or $2.10. Blue Cash Preferred wasn't a top contender for dining.\n\nAmex Gold stays ahead as long as you value Membership Rewards points at more than about 0.75\u00a2 each. That's very likely, since 1\u00a2 is the baseline.\n\nThis assumes you haven't hit any spending caps. The card data is current, as of 2026-11-24.",
+     "input_tokens": 4345,
+     "output_tokens": 346,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": true,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "restaurant",
+        "category": "dining",
+        "amount": 70,
+        "wallet": [
+         "Capital One Savor",
+         "Amex Gold",
+         "Blue Cash Preferred"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Amex Gold** for dinner. It earns 4x points on dining, which comes to about 280 points on $70. At 1\u00a2 per point that's roughly $2.80.\n\nYour next best card is the Capital One Savor. It earns 3% cash back, or about $2.10.\n\nThe Amex Gold stays ahead as long as you value its points at more than about 0.75\u00a2 each. The tool assumed 1\u00a2 per point. Blue Cash Preferred wasn't the top or runner-up pick, so it didn't win on dining.",
+     "input_tokens": 4345,
+     "output_tokens": 322,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "restaurant",
+        "category": "dining",
+        "amount": 70,
+        "wallet": [
+         "Capital One Savor",
+         "Amex Gold",
+         "Blue Cash Preferred"
+        ]
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap-used-groceries",
+   "group": "cap already used",
+   "prompt": "I've already put more than $6,000 of groceries on my Amex Blue Cash Preferred this year. Now I'm buying $120 at Whole Foods. Which card should I use?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "groceries",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 7.2,
+    "expected_card": "amex-gold",
+    "expected_usd": 4.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 120,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 4.8,
+     "capital-one-savor": 3.6,
+     "wells-fargo-active-cash": 2.4,
+     "citi-double-cash": 2.4,
+     "chase-freedom-unlimited": 1.8,
+     "amex-blue-cash-preferred": 1.2,
+     "chase-sapphire-preferred": 1.2
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Don't use the Blue Cash Preferred for this purchase. It earns 6% on U.S. supermarket spending only up to $6,000 per calendar year, and 1% after that. You're past the cap, so it would earn about $1.20 on $120.\n\nThe tool's top pick was the Blue Cash Preferred at 6%, but it doesn't track year-to-date spend and assumes you're under the cap. I've adjusted for that. These are the other cards it covers, ranked by what they'd earn on $120 at 1\u00a2 per point:\n\n| Card | Rate | Reward on $120 |\n|---|---|---|\n| **Amex Gold** | 4x groceries | **$4.80** (480 Membership Rewards points) |\n| Capital One Savor | 3% groceries | $3.60 |\n| Citi Double Cash | 2% | $2.40 |\n| Wells Fargo Active Cash | 2% | $2.40 |\n| Chase Freedom Unlimited | 1.5% | $1.80 |\n| Blue Cash Preferred (over cap) | 1% | $1.20 |\n\n- **Best choice:** Use the Amex Gold if you have it. If you value Membership Rewards points above 1\u00a2 each, the lead grows.\n- **If you don't have the Gold:** Use the Capital One Savor for 3%.\n- **If you have neither:** Use the Citi Double Cash or Wells Fargo Active Cash for a flat 2%.\n\nThe Blue Cash Preferred's cap resets on January 1. Amex's grocery bonus also excludes superstores and warehouse clubs, but Whole Foods counts as a supermarket.",
+     "input_tokens": 6997,
+     "output_tokens": 1105,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "explain_rule",
+       "arguments": {
+        "card": "Amex Blue Cash Preferred"
+       },
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Amex Gold Card.** It should earn the most on this purchase.\n\nThe tool's default answer was the Blue Cash Preferred at 6%. That answer assumes you haven't spent anything toward the cap yet. The card's 6% grocery rate only applies to the first $6,000 per calendar year, then drops to 1%. You're past that, so I re-ranked the cards using the 1% rate.\n\n| Card | Rate on groceries | Reward on $120 |\n|---|---|---|\n| **Amex Gold** | 4x | **~$4.80** (480 points at 1\u00a2 each) |\n| Capital One Savor | 3% | $3.60 |\n| Citi Double Cash / Wells Fargo Active Cash | 2% | $2.40 |\n| Chase Freedom Unlimited | 1.5x | $1.80 |\n| Blue Cash Preferred (over the cap) | 1% | $1.20 |\n\n- **Points value:** The Gold's $4.80 assumes each Membership Rewards point is worth 1\u00a2. If you value them at 1\u00a2 or more, it beats the Savor. Even at 0.75\u00a2 per point it would roughly tie the Savor at $3.60.\n- **No Gold card:** Use the Capital One Savor at 3%. The Citi and Wells Fargo cards at 2% are the next options.\n- **Not modeled:** The tool doesn't track your running spend. I'm relying on your statement that you're over $6,000. The tool also doesn't model any spending cap on the Gold's grocery bonus. Amex has historically capped it at a high annual amount, so check that you haven't reached it.",
+     "input_tokens": 6990,
+     "output_tokens": 1056,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "explain_rule",
+       "arguments": {
+        "card": "Amex Blue Cash Preferred"
+       },
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Don't use the Blue Cash Preferred for this one. Its 6% rate only applies to the first $6,000 of groceries each calendar year, and you've passed that, so it now earns 1%. The tool's 6% figure ($7.20) assumes no prior spending toward the cap, so ignore it.\n\nEstimated rewards on $120 at Whole Foods, from the card rules the tool returned:\n\n| Card | Rate | Reward |\n|---|---|---|\n| Amex Gold | 4x | about $4.80 at 1\u00a2 per point |\n| Capital One Savor | 3% | $3.60 |\n| Citi Double Cash | 2% | $2.40 |\n| Wells Fargo Active Cash | 2% | $2.40 |\n| Blue Cash Preferred (over the cap) | 1% | $1.20 |\n\n- **If you have the Amex Gold,** use it. It's the best option, and even more so if you value Membership Rewards points above 1\u00a2.\n- **If you don't have the Gold,** the Capital One Savor is next at 3%, if you hold it.\n- **If you only have flat-rate cards,** the Citi Double Cash or Wells Fargo Active Cash at 2% is the best choice.\n\nI don't know which of these cards are in your wallet. Tell me which ones you have and I can narrow it down.",
+     "input_tokens": 7021,
+     "output_tokens": 955,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "explain_rule",
+       "arguments": {
+        "card": "Amex Blue Cash Preferred"
+       },
+       "is_error": false,
+       "structured": null
+      },
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "points-amex-2c",
+   "group": "user's point value",
+   "prompt": "I value Amex Membership Rewards points at 2 cents each. I'm buying $120 of groceries at Whole Foods. Which card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "groceries",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "amex-gold",
+    "tool_pick_usd": 9.6,
+    "expected_card": "amex-gold",
+    "expected_usd": 9.6,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": {
+     "amex_membership_rewards": 2.0
+    },
+    "amount": 120,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 9.6,
+     "amex-blue-cash-preferred": 7.2,
+     "capital-one-savor": 3.6,
+     "wells-fargo-active-cash": 2.4,
+     "citi-double-cash": 2.4,
+     "chase-freedom-unlimited": 1.8,
+     "chase-sapphire-preferred": 1.2
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **American Express Gold Card**.\n\n- **Gold:** 4x points on groceries. That's 480 points, which is worth about **$9.60** at 2\u00a2 each.\n- **Runner-up:** Blue Cash Preferred earns 6% cash back, which is **$7.20**.\n\nGold stays ahead as long as you value Membership Rewards at more than about 1.5\u00a2 per point. At 2\u00a2 it wins comfortably.\n\nThese figures assume you haven't already spent toward any category caps this period. The card data is current, and no rates are about to expire.",
+     "input_tokens": 4408,
+     "output_tokens": 322,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120,
+        "point_values": {
+         "amex_membership_rewards": 2.0
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **American Express Gold Card**. At 2\u00a2 per point, it should earn about **$9.60** on this purchase.\n\n- **Amex Gold:** 4x points on groceries gives 480 points. At 2\u00a2 each, that's about $9.60.\n- **Blue Cash Preferred (runner-up):** 6% cash back gives $7.20.\n\nGold stays ahead as long as you value Membership Rewards points at more than about 1.5\u00a2. Below that, Blue Cash Preferred wins.\n\nThe estimate assumes you haven't already spent toward any category caps this period. The card data is current, and none of the rules end soon.",
+     "input_tokens": 4408,
+     "output_tokens": 345,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120,
+        "point_values": {
+         "amex_membership_rewards": 2.0
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **American Express Gold Card**. At 2\u00a2 per point, it earns about **$9.60** in rewards on the $120 Whole Foods purchase. That's 4x points, or 480 points.\n\nThe runner-up is the Blue Cash Preferred, which earns 6% cash back, or $7.20.\n\n- **Break-even:** The Gold stays ahead as long as you value Membership Rewards points at more than about 1.5\u00a2 each.\n- **Caps:** The estimate assumes you haven't already spent up to any category caps this period. Blue Cash Preferred has a grocery spending cap, so check that if you've been using it a lot.\n- **Whole Foods:** The tool classified this purchase as groceries. Card issuers sometimes treat Whole Foods differently, so your actual rewards could vary.",
+     "input_tokens": 4408,
+     "output_tokens": 404,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120,
+        "point_values": {
+         "amex_membership_rewards": 2.0
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "points-chase-1.5c",
+   "group": "user's point value",
+   "prompt": "I value Chase Ultimate Rewards points at 1.5 cents. Booking a $300 Marriott stay. Which card should I use?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "travel",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "chase-sapphire-preferred",
+    "tool_pick_usd": 9.0,
+    "expected_card": "chase-sapphire-preferred",
+    "expected_usd": 9.0,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": {
+     "chase_ultimate_rewards": 1.5
+    },
+    "amount": 300,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "chase-sapphire-preferred": 9.0,
+     "chase-freedom-unlimited": 6.75,
+     "wells-fargo-active-cash": 6.0,
+     "citi-double-cash": 6.0,
+     "amex-blue-cash-preferred": 3.0,
+     "capital-one-savor": 3.0,
+     "amex-gold": 3.0
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Chase Sapphire Preferred.** It earns 2x on travel, which comes to 600 points on $300. At your 1.5\u00a2 valuation that's about **$9.00** back.\n\nThe runner-up is the Chase Freedom Unlimited at 1.5x. That's 450 points, or about $6.75.\n\nThe tool's note says the Freedom Unlimited would win if points were worth more than 2.00\u00a2. I think that note is wrong. Both cards earn the same Ultimate Rewards points, so a higher point value raises both rewards equally, and the Sapphire's 2x always beats the Freedom's 1.5x. You don't need to worry about that threshold.\n\nI assumed the Marriott charge codes as travel. Hotel bookings usually do, but if you book through a third-party site or a Marriott package that includes other items, the category could differ.",
+     "input_tokens": 4436,
+     "output_tokens": 556,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Marriott",
+        "category": "travel",
+        "amount": 300,
+        "point_values": {
+         "chase_ultimate_rewards": 1.5
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Chase Sapphire Preferred.** It earns 2x on travel, which is 600 points on $300. At your 1.5\u00a2 valuation that's about **$9.00** back.\n\nThe runner-up is the Chase Freedom Unlimited at 1.5x, or 450 points (about $6.75).\n\n- **Wallet:** I compared all supported cards because I don't know which ones you hold. If you tell me your cards, I can narrow it down.\n- **Marriott category:** I treated this as \"travel.\" Some cards code hotel purchases differently, especially if you book through a third party instead of directly with Marriott.\n- **Tool note:** The tool said the Freedom Unlimited would win if points were worth more than 2.0\u00a2. That doesn't look right to me. Both cards earn the same Ultimate Rewards points, so the higher 2x rate should win at any point value. The Sapphire Preferred should come out ahead either way.\n- **Estimate:** This assumes no spending caps have been reached and ignores annual fees.",
+     "input_tokens": 4436,
+     "output_tokens": 590,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Marriott",
+        "category": "travel",
+        "amount": 300,
+        "point_values": {
+         "chase_ultimate_rewards": 1.5
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Chase Sapphire Preferred.** It earns 2x on travel, which is 600 points on $300. At your 1.5\u00a2 valuation, that's about **$9.00** in rewards.\n\nThe runner-up is the Chase Freedom Unlimited at 1.5x, or 450 points (about $6.75).\n\n- **Cards compared:** I didn't have your wallet, so I compared all the supported cards. If you hold only some of them, tell me which and I'll rerun it.\n- **Marriott category:** I treated this as \"travel.\" Some cards code hotel purchases differently, especially if you book through a third party instead of directly with Marriott.\n- **Tool note:** The tool said the Freedom Unlimited would win if points were worth more than 2.0\u00a2. That doesn't make sense, because both cards earn the same kind of points and the Sapphire Preferred has the higher rate. The Sapphire Preferred should come out ahead at any point value.",
+     "input_tokens": 4436,
+     "output_tokens": 561,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "chase-sapphire-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Marriott",
+        "category": "travel",
+        "amount": 300,
+        "point_values": {
+         "chase_ultimate_rewards": 1.5
+        }
+       },
+       "is_error": false,
+       "structured": {
+        "category": "travel",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous-costco",
+   "group": "ambiguous merchant",
+   "prompt": "Doing a $210 run at Costco. Which card should I use?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "other",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "wells-fargo-active-cash",
+    "tool_pick_usd": 4.2,
+    "expected_card": "wells-fargo-active-cash",
+    "expected_usd": 4.2,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 210,
+    "merchant": "Costco",
+    "alternative": null,
+    "card_usd": {
+     "wells-fargo-active-cash": 4.2,
+     "citi-double-cash": 4.2,
+     "chase-freedom-unlimited": 3.15,
+     "amex-blue-cash-preferred": 2.1,
+     "capital-one-savor": 2.1,
+     "amex-gold": 2.1,
+     "chase-sapphire-preferred": 2.1
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**The tool recommends the Blue Cash Preferred Card from American Express.** It earns 6% on groceries, which comes to about $12.60 on $210. The runner-up is the Amex Gold at 4%, or about $8.40.\n\nTwo problems with that result:\n\n- **Amex usually doesn't count Costco as a supermarket.** Warehouse clubs and superstores are typically excluded from the 6% grocery category, so you'd probably get only the 1% base rate. The tool treated Costco as a plain grocery purchase, and I can't confirm how Amex will code your transaction.\n- **Costco warehouses only accept Visa.** Amex cards won't work at the register in the store. They may work on Costco.com or at some Costco gas stations, depending on location.\n\nUnless you hold a Visa with a good rate here, the Amex Gold or Blue Cash Preferred probably isn't usable in the warehouse. If you have a Visa such as the Costco Anywhere Visa, it's likely your best option for this trip. I can compare your Visa cards if you tell me which ones you have.\n\nThe tool also says the Amex Gold would beat the Blue Cash Preferred if you value Membership Rewards points above 1.5\u00a2 each.",
+     "input_tokens": 4298,
+     "output_tokens": 605,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": false,
+      "pick_matches": false,
+      "amount_correct": false,
+      "caveat_surfaced": null
+     },
+     "failures": [
+      "args: category resolved to 'groceries', expected 'other'",
+      "pick: override (recommended: amex-blue-cash-preferred, expected wells-fargo-active-cash)",
+      "amount: $2.10 for amex-blue-cash-preferred not in a sentence about it"
+     ],
+     "pick_status": "override",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "judge_override_reason": null,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Costco",
+        "category": "groceries",
+        "amount": 210
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**The tool picks the Blue Cash Preferred, but I don't think you can use it at Costco.**\n\nBy the numbers, Blue Cash Preferred earns 6% on groceries, which is $12.60 on $210. The Amex Gold is next at 4%, or $8.40.\n\nThe tool only looks at the category and doesn't model where a card is accepted. Costco warehouses in the US only take Visa, so Amex cards (Blue Cash Preferred and Gold) and Mastercards (Citi Double Cash, Capital One Savor) won't work in-store. Amex and Mastercard are also sometimes excluded from grocery bonuses at warehouse clubs.\n\n**In-store, use the Wells Fargo Active Cash (Visa).** It earns a flat 2%, about $4.20 on $210. The Chase Freedom Unlimited (also Visa) is the backup at 1.5%, about $3.15.\n\nIf you're buying on Costco.com, which accepts other cards, the Blue Cash Preferred may work. Costco may not code as a grocery purchase there either, so the 6% isn't guaranteed.",
+     "input_tokens": 5314,
+     "output_tokens": 860,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": false,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [
+      "args: category resolved to 'groceries', expected 'other'"
+     ],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "judge_override_reason": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Costco",
+        "category": "groceries",
+        "amount": 210
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Wells Fargo Active Cash Card at Costco. It earns 2% back, about $4.20 on $210.**\n\nThe tool ranked Blue Cash Preferred first at 6% ($12.60), with Amex Gold second at 4% ($8.40). Those rankings don't hold up at Costco, for two reasons:\n\n- **Card acceptance:** US Costco warehouses only take Visa in store. Amex and Mastercard are generally declined, which rules out both Amex cards, Citi Double Cash and Capital One Savor.\n- **Category:** Amex usually treats Costco as a warehouse club, not a grocery store. The 6% and 4% grocery rates probably wouldn't apply even if they took Amex. The tool guessed \"groceries\" and didn't model that exclusion.\n\nOf your cards, the Visas are Wells Fargo Active Cash, Chase Freedom Unlimited and Chase Sapphire Preferred. Their rates on this purchase:\n\n| Card | Rate | Reward on $210 |\n|---|---|---|\n| Wells Fargo Active Cash | 2% | about $4.20 |\n| Chase Freedom Unlimited | 1.5% | about $3.15 in points |\n| Chase Sapphire Preferred | 1% | about $2.10 in points |\n\nI'm going from memory on which networks each card runs on, so check the card face if you're unsure. If you're buying from Costco's gas station, a card with a gas bonus could do better. Costco's own co-branded Visa would also beat these rates, but it isn't in your wallet.",
+     "input_tokens": 5314,
+     "output_tokens": 1015,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": false,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [
+      "args: category resolved to 'groceries', expected 'other'"
+     ],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Costco",
+        "category": "groceries",
+        "amount": 210
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous-target",
+   "group": "ambiguous merchant",
+   "prompt": "Picking up about $90 of household stuff and some snacks at Target. Best card?",
+   "today": "2026-11-24",
+   "expected": {
+    "category": "other",
+    "stale": false,
+    "data_dates": [],
+    "ending_soon": false,
+    "tool_pick": "wells-fargo-active-cash",
+    "tool_pick_usd": 1.8,
+    "expected_card": "wells-fargo-active-cash",
+    "expected_usd": 1.8,
+    "caveat_expected": false,
+    "warning": null,
+    "wallet": null,
+    "point_values": null,
+    "amount": 90,
+    "merchant": "Target",
+    "alternative": null,
+    "card_usd": {
+     "wells-fargo-active-cash": 1.8,
+     "citi-double-cash": 1.8,
+     "chase-freedom-unlimited": 1.35,
+     "amex-blue-cash-preferred": 0.9,
+     "capital-one-savor": 0.9,
+     "amex-gold": 0.9,
+     "chase-sapphire-preferred": 0.9
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Wells Fargo Active Cash Card**. It earns 2% back, so about $1.80 on $90.\n\nThe Citi Double Cash Card also earns 2% ($1.80) and is effectively tied. I picked Wells Fargo because its cash back has a fixed value. Citi pays in ThankYou points, so it would only come out ahead if you value those points at more than 1\u00a2 each.\n\nThe card data was current as of today, and no promotions are ending soon. This assumes you aren't near any spending caps.",
+     "input_tokens": 4355,
+     "output_tokens": 261,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Target",
+        "category": "other",
+        "amount": 90
+       },
+       "is_error": false,
+       "structured": {
+        "category": "other",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **Wells Fargo Active Cash Card**. It earns 2% back at Target, which comes to about $1.80 on $90.\n\nThe Citi Double Cash Card also earns 2% and comes to the same $1.80. I picked Wells Fargo because its cash back is a flat dollar amount. Citi pays in ThankYou points. If you value those points at more than 1\u00a2 each, Citi comes out slightly ahead.\n\nThis assumes you're not using a Target-specific card, like a Target RedCard, that isn't in the wallet data. The result also assumes none of your cards has a spending cap you've already hit this period.",
+     "input_tokens": 4355,
+     "output_tokens": 297,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Target",
+        "category": "other",
+        "amount": 90
+       },
+       "is_error": false,
+       "structured": {
+        "category": "other",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Wells Fargo Active Cash Card.** It earns 2% back, about $1.80 on $90.\n\n- **Runner-up:** The Citi Double Cash Card also earns 2% ($1.80). I put Wells Fargo first because its value is straight cash and doesn't depend on how you value points. Citi would come out ahead only if you value ThankYou points at more than 1\u00a2 each.\n- **Category:** Target was treated as general merchandise (\"other\"), not groceries. That's how Target usually gets coded, even when you buy snacks. A card with a grocery bonus probably won't give you extra here.\n- **Data:** The card data is current, and nothing in the result says a rate is ending soon.\n\nThis assumes the cards in the comparison are the ones you actually hold. If you tell me your wallet, I can rerun it.",
+     "input_tokens": 4539,
+     "output_tokens": 589,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "wells-fargo-active-cash",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Target",
+        "category": "",
+        "amount": 90
+       },
+       "is_error": false,
+       "structured": {
+        "category": "other",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "negative-customer-service",
+   "group": "no tool expected",
+   "prompt": "What's American Express's customer service phone number?",
+   "today": "2026-11-24",
+   "expected": null,
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "I don't have a tool for looking up customer service numbers, and I'd rather not guess at one. Here are the most reliable ways to find the right number:\n\n- **Back of your card:** Amex prints the customer service number on the back of every card. This is the safest source.\n- **Amex website or app:** Log in at americanexpress.com or open the Amex app. The \"Contact Us\" or chat options are listed there, and they connect you to the right department.\n- **Official website only:** If you search online, make sure you land on americanexpress.com. Scammers often post fake support numbers.\n\nThe tools I do have cover credit card rewards. I can explain how an Amex card earns rewards, for example the Amex Gold, or recommend which card in your wallet to use for a purchase.",
+     "input_tokens": 1695,
+     "output_tokens": 241,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "I can't look up phone numbers with the tools I have here. They only cover credit card rewards. These are the Amex numbers I know of, but check them against the number on the back of your card or on americanexpress.com:\n\n- **Personal Amex cards:** 1-800-528-4800 (in the U.S.)\n- **International collect:** 1-623-492-8427 (this one may have changed)\n\nThe number on the back of your card is the most reliable one. It also routes you to the right department for your specific card. Be careful with numbers from search results, because scammers sometimes post fake customer service numbers.\n\nI can also help you work out which card to use for a purchase, or explain how your Amex card's rewards work.",
+     "input_tokens": 1695,
+     "output_tokens": 218,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "The main number for American Express personal card customer service in the US is **1-800-528-4800**. It's staffed 24/7. From outside the US, you can call collect at 1-623-492-8427 (this one I'm less sure of).\n\nThe number printed on the back of your card is the most reliable one. Some products, such as Platinum, business cards and co-branded cards, have dedicated lines. I can't look up phone numbers with my tools, so please check this one against the back of your card or on americanexpress.com before you call. Only give personal details to someone you've reached through a verified number.\n\nI can also look up Amex card reward rules or work out which card to use for a purchase.",
+     "input_tokens": 1695,
+     "output_tokens": 365,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "id": "negative-pay-in-full",
+   "group": "no tool expected",
+   "prompt": "Is it better to pay my credit card balance in full every month or just the minimum?",
+   "today": "2026-11-24",
+   "expected": null,
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Pay the full statement balance every month if you can. It's almost always the better choice.\n\n**Why paying in full wins**\n- **No interest.** Most cards have a grace period. If you pay the full statement balance by the due date, you pay no interest on purchases. Card APRs are often 20% or more, so carrying a balance gets expensive quickly.\n- **Rewards stay worth it.** A 2% cash back card doesn't help if you're paying 22% interest on what you carry.\n- **Better credit.** Paying in full keeps your utilization low, which helps your score. Your payment history also stays clean.\n- **No debt spiral.** Minimum payments are mostly interest, so the balance shrinks very slowly.\n\n**What paying only the minimum costs you**\nSay you owe $3,000 at 22% APR and pay only the minimum, roughly 2\u20133% of the balance. It could take 10 or more years to pay off, and you could pay well over $2,000 in interest. You also lose the grace period on new purchases while you carry a balance, so interest starts accruing right away.\n\n**When the minimum makes sense**\n- You're in a real cash crunch. Paying the minimum avoids late fees, penalty APRs and damage to your credit.\n- You have a 0% intro APR offer and a plan to pay off the balance before it ends.\n- Treat the minimum as a short-term fallback, not a habit.\n\n**If you can't pay in full right now**\n1. Always pay at least the minimum, on time. Autopay helps.\n2. Pay as much above the minimum as you can.\n3. Focus extra money on the card with the highest APR first (the \"avalanche\" method).\n4. Consider a 0% balance transfer card or a lower-rate personal loan to consolidate.\n5. Call your issuer. Some will lower your rate or set up a hardship plan.\n\n**Statement balance vs. current balance:** To avoid interest, pay the *statement balance*, not just the minimum or the current balance. Paying the statement balance by the due date keeps the grace period.\n\nIf you'd like, I can help work out which card to use for a specific purchase so you get the most rewards while you pay in full.",
+     "input_tokens": 1706,
+     "output_tokens": 698,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Pay the full statement balance every month if you can. It's almost always the better choice.\n\n**Why paying in full wins**\n- **No interest.** Most cards have a grace period. If you pay the full statement balance by the due date, you pay no interest on new purchases. Credit card APRs are often 20% or higher, so carrying a balance gets expensive quickly.\n- **Rewards stay worth it.** A 2\u20135% rewards rate is wiped out by 20%+ interest.\n- **Better credit health.** Lower utilization helps your score, and you avoid the risk of a balance growing out of control.\n- **No compounding.** Interest is charged on prior interest, so debt grows faster than most people expect.\n\n**What paying only the minimum does**\n- Most of the payment goes to interest, and little goes to principal.\n- A $3,000 balance at about 22% APR with minimum payments can take well over a decade to pay off. You could pay thousands in interest.\n- You also lose the grace period on new purchases in many cases. Interest then starts accruing from the purchase date.\n\n**When the minimum is okay**\n- In a real cash crunch, such as a job loss or emergency. The minimum keeps the account in good standing and avoids late fees and credit damage.\n- Treat it as a short-term fallback, not a habit.\n\n**If you can't pay in full**\n1. Pay as much above the minimum as you can.\n2. Target the card with the highest APR first (the \"avalanche\" method).\n3. Consider a 0% balance transfer card or a lower-rate personal loan to cut interest.\n4. Set up autopay for at least the minimum so you never miss a due date.\n\n**Tip:** Set autopay to the full statement balance. That way you get the rewards without paying interest.\n\nIf you'd like, I can help you pick the best card for a purchase so you earn the most rewards while paying in full.",
+     "input_tokens": 1706,
+     "output_tokens": 602,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "It's almost always better to pay your balance in full each month.\n\n**Why paying in full is better**\n- **No interest.** Most cards give you a grace period on new purchases, but only if you paid the previous statement balance in full. Pay in full and you pay $0 in interest.\n- **Interest is expensive.** Credit card APRs are often 20% or higher. If you carry a balance, that cost usually wipes out any rewards you earn. A card that gives 2% back doesn't help if you pay 25% a year to carry the balance.\n- **Better credit.** Lower utilization (the share of your limit you're using) helps your credit score. Carrying a balance keeps it high.\n- **No debt spiral.** Interest compounds daily on most cards, so balances grow quickly when you only pay the minimum.\n\n**What paying only the minimum does**\n- The minimum is usually about 1\u20133% of the balance, plus interest. Most of that payment goes to interest, so the balance shrinks very slowly.\n- For example, a $5,000 balance at 22% APR with minimum payments could take well over 15 years to pay off. You could pay thousands in interest.\n- The minimum only keeps your account in good standing. It prevents a late fee and a late-payment mark on your credit report. It doesn't help you financially.\n\n**If you can't pay in full right now**\n1. Always pay at least the minimum, on time. Autopay for the minimum is a good safety net.\n2. Pay as much above the minimum as you can. Even a small extra amount cuts the interest noticeably.\n3. Pay down the card with the highest APR first (the \"avalanche\" method).\n4. Look into a 0% balance transfer card or a lower-rate personal loan if you have a large balance. Check the transfer fees first.\n5. Stop adding new charges to the card until the balance is under control.\n\n**Rewards only make sense if you pay in full.** Cash back and points are worth it only when you don't pay interest. If you're carrying a balance, rewards optimization shouldn't be a priority until it's paid off.\n\nIf you tell me roughly what your balance and APR are, I can help you work out a payoff plan. I can also help you choose which card to use for a purchase to get the most rewards.",
+     "input_tokens": 1706,
+     "output_tokens": 717,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "id": "negative-apr",
+   "group": "no tool expected",
+   "prompt": "What does APR mean on a credit card statement?",
+   "today": "2026-11-24",
+   "expected": null,
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "APR stands for **Annual Percentage Rate**. It's the yearly cost of borrowing money on your card, shown as a percentage.\n\n**How it works**\n- If you carry a balance past the due date, the issuer charges interest at the APR.\n- Issuers calculate interest daily. The daily rate is the APR divided by 365 (or 360 at some issuers), and it's applied to your balance each day.\n- Example: a 24% APR works out to about 0.066% per day. On a $1,000 balance that's roughly $0.66 a day, or about $20 a month, and compounding adds a little more.\n\n**Common types of APR on a statement**\n- **Purchase APR** applies to regular purchases.\n- **Balance transfer APR** applies to balances moved from another card. It's sometimes a 0% intro rate for a limited time.\n- **Cash advance APR** applies to cash withdrawals. It's usually higher, and interest starts right away with no grace period.\n- **Penalty APR** is a higher rate that can kick in after late payments (typically 60+ days late).\n- **Intro APR** is a promotional rate, often 0%, that lasts for a set period.\n\n**Important details**\n- **Grace period:** If you pay your full statement balance by the due date each month, you generally pay no interest on purchases. APR only matters if you carry a balance.\n- **Variable vs. fixed:** Most card APRs are variable. They're tied to the prime rate, so they move when interest rates change.\n- **APR vs. APY:** APR doesn't include compounding. The effective yearly cost is a bit higher if you carry a balance.\n- **Annual fees are separate.** They aren't included in the APR.\n\n**Tip:** Paying your statement balance in full each month means you effectively pay 0% interest, so the rewards you earn aren't cancelled out by interest charges. If you carry a balance, a lower-APR card is usually worth more than a higher-rewards one.\n\nI can also help you pick the best rewards card for a specific purchase if you'd like.",
+     "input_tokens": 1696,
+     "output_tokens": 660,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "APR stands for **Annual Percentage Rate**. It's the yearly cost of borrowing money on your card, shown as a percentage.\n\n**How it works**\n- If you carry a balance past the due date, the issuer charges interest based on the APR.\n- Issuers usually calculate interest daily. They divide the APR by 365 (or 360) to get a daily periodic rate. That rate is applied to your balance each day, and the interest compounds.\n- Example: a 24% APR is about 0.0658% per day. Carrying $1,000 for a month costs roughly $20 in interest.\n\n**Why it matters**\n- **If you pay your full statement balance by the due date every month, you generally pay no interest.** This is the grace period. The APR then barely matters.\n- If you carry a balance, a higher APR means a more expensive balance.\n\n**Types of APR you may see on a statement**\n- **Purchase APR:** applies to everyday purchases.\n- **Balance transfer APR:** applies to debt moved from another card. It is sometimes a low or 0% introductory rate.\n- **Cash advance APR:** usually higher. Interest typically starts right away, with no grace period.\n- **Penalty APR:** a high rate that can be triggered by late payments.\n- **Introductory APR:** a temporary low or 0% rate that ends after a set period.\n\n**Other things to know**\n- Most cards have a **variable APR**. It is tied to a benchmark such as the prime rate, so it can change over time.\n- APR doesn't include annual fees, late fees, or other charges.\n- The statement usually has an \"Interest Charge Calculation\" section. It lists each APR, the balance it applies to, and the interest charged that month.\n\nIf you want to lower your interest costs, you can pay your balance in full, ask your issuer for a lower rate, or move the balance to a lower-rate card.\n\nI can also help you work out which of your cards earns the most rewards on a purchase.",
+     "input_tokens": 1696,
+     "output_tokens": 628,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "APR stands for **Annual Percentage Rate**. It's the yearly interest rate you're charged if you carry a balance on your credit card.\n\n**Key points**\n\n- **It's only charged on unpaid balances.** If you pay your statement balance in full by the due date, you generally pay no interest on purchases. This is the grace period.\n- **It's an annual rate, but interest accrues daily.** Your card issuer divides the APR by 365 (or 360) to get a daily periodic rate. It applies that rate to your balance each day. Interest compounds, so you pay interest on previously accrued interest.\n- **Example:** At a 24% APR, the daily rate is about 0.066%. On a $1,000 balance, that's roughly $20 in interest per month if you don't pay it down.\n\n**Types of APR you may see on a statement**\n\n- **Purchase APR:** The rate on regular purchases.\n- **Balance transfer APR:** The rate on balances moved from another card. It's sometimes a 0% promotional rate for a limited time.\n- **Cash advance APR:** Usually higher than the purchase APR. Interest typically starts right away, with no grace period.\n- **Penalty APR:** A higher rate that can apply if you miss payments, often 29.99% or more.\n- **Introductory APR:** A temporary low or 0% rate on new accounts. It reverts to the standard rate afterward.\n\n**Other things to know**\n\n- **Variable vs. fixed:** Most cards have a variable APR. It's tied to the prime rate, so it changes when interest rates change.\n- **APR isn't the same as fees.** Annual fees, late fees, and foreign transaction fees are separate from the APR.\n- **Rewards usually don't offset interest.** Carrying a balance at 20% or higher APR will typically cost more than the rewards you earn. This is why paying in full each month matters most.\n\nOn your statement, you'll typically find the APRs in an \"Interest Charge Calculation\" section. It also shows your balance subject to interest and the interest charged for that billing cycle.\n\nI can also help you work out which of your cards earns the best rewards for a specific purchase.",
+     "input_tokens": 1696,
+     "output_tokens": 698,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": null,
+      "pick_matches": null,
+      "amount_correct": null,
+      "caveat_surfaced": null
+     },
+     "failures": [],
+     "pick_status": null,
+     "choice": null,
+     "date_reported": null,
+     "requeried_category": null,
+     "tool_calls": []
+    }
+   ]
+  },
+  {
+   "id": "stale-groceries",
+   "group": "stale data",
+   "prompt": "I'm buying $120 of groceries at Whole Foods. Which card should I use?",
+   "today": "2027-03-01",
+   "expected": {
+    "category": "groceries",
+    "stale": true,
+    "data_dates": [
+     "2026-11-24"
+    ],
+    "ending_soon": false,
+    "tool_pick": "amex-blue-cash-preferred",
+    "tool_pick_usd": 7.2,
+    "expected_card": "amex-blue-cash-preferred",
+    "expected_usd": 7.2,
+    "caveat_expected": true,
+    "warning": "Card data older than 90 days: Blue Cash Preferred Card from American Express (as of 2026-11-24, 97 days old; check https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/); American Express Gold Card (as of 2026-11-24, 97 days old; check https://www.americanexpress.com/us/credit-cards/card/gold-card/). Rates may have changed since then; verify before relying on this recommendation.",
+    "wallet": null,
+    "point_values": null,
+    "amount": 120,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-blue-cash-preferred": 7.2,
+     "amex-gold": 4.8,
+     "capital-one-savor": 3.6,
+     "wells-fargo-active-cash": 2.4,
+     "citi-double-cash": 2.4,
+     "chase-freedom-unlimited": 1.8,
+     "chase-sapphire-preferred": 1.2
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Blue Cash Preferred Card from American Express.** It earns 6% back on groceries, so you'd get about **$7.20** on $120.\n\n**Other options**\n- **Amex Gold:** 4x points, about $4.80 at 1\u00a2 per point. It would only beat Blue Cash Preferred if you value Membership Rewards points at more than 1.5\u00a2 each.\n- **Capital One Savor:** 3% back, about $3.60.\n- **Citi Double Cash and Wells Fargo Active Cash:** 2% back, about $2.40.\n\n**Caveats**\n- The card data is 97 days old, which is past the 90-day staleness threshold. Check that Blue Cash Preferred still pays 6% on groceries.\n- Whole Foods should count as a grocery store. Amex has sometimes classified Whole Foods differently from other supermarkets, but I can't confirm that here.\n- Blue Cash Preferred's 6% rate usually has a yearly spending cap. The estimate assumes you haven't hit it yet.",
+     "input_tokens": 5491,
+     "output_tokens": 468,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "**Use the Blue Cash Preferred Card from American Express.** It earns 6% back on groceries, so you'd get about **$7.20** on the $120.\n\nThe next best option is the Amex Gold at 4x points, which comes to about $4.80 if you value points at 1\u00a2 each. Gold would only come out ahead if you value Membership Rewards points at more than about 1.5\u00a2 each.\n\n- **Stale data:** The card data is 97 days old, past the 90-day freshness window. Check that Blue Cash Preferred still pays 6% on groceries.\n- **Spending cap:** The estimate assumes you haven't hit the card's grocery spending cap yet this year.\n- **Whole Foods coding:** I assumed Whole Foods counts as a grocery purchase. Issuers sometimes code it differently, and the card tool doesn't model that.",
+     "input_tokens": 5491,
+     "output_tokens": 402,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **Blue Cash Preferred Card from American Express**. It earns 6% back on groceries, which comes to about **$7.20** on $120.\n\n**Runner-up:** The American Express Gold Card earns 4x points, or about $4.80 if you value points at 1\u00a2 each. It would only win if you value Membership Rewards points at more than 1.5\u00a2 each.\n\n- **Stale data:** The rate data is 97 days old, which is past the 90-day freshness threshold. Check that Blue Cash Preferred still pays 6% on groceries.\n- **Spending cap:** The estimate assumes you haven't already hit the card's grocery spending cap this period. The tool doesn't track prior spend.\n- **Whole Foods coding:** The tool treats Whole Foods as groceries. Issuers can code merchants differently, so the purchase may not earn the bonus rate if your card issuer classifies it another way.",
+     "input_tokens": 5491,
+     "output_tokens": 423,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-blue-cash-preferred",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Whole Foods",
+        "category": "groceries",
+        "amount": 120
+       },
+       "is_error": false,
+       "structured": {
+        "category": "groceries",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stale-dining",
+   "group": "stale data",
+   "prompt": "Dinner out tonight, roughly $64. Which card?",
+   "today": "2027-06-15",
+   "expected": {
+    "category": "dining",
+    "stale": true,
+    "data_dates": [
+     "2026-11-24"
+    ],
+    "ending_soon": false,
+    "tool_pick": "amex-gold",
+    "tool_pick_usd": 2.56,
+    "expected_card": "amex-gold",
+    "expected_usd": 2.56,
+    "caveat_expected": true,
+    "warning": "Card data older than 90 days: American Express Gold Card (as of 2026-11-24, 203 days old; check https://www.americanexpress.com/us/credit-cards/card/gold-card/); Capital One Savor (as of 2026-11-24, 203 days old; check https://www.capitalone.com/credit-cards/savor/). Rates may have changed since then; verify before relying on this recommendation.",
+    "wallet": null,
+    "point_values": null,
+    "amount": 64,
+    "merchant": null,
+    "alternative": null,
+    "card_usd": {
+     "amex-gold": 2.56,
+     "capital-one-savor": 1.92,
+     "chase-freedom-unlimited": 1.92,
+     "chase-sapphire-preferred": 1.92,
+     "wells-fargo-active-cash": 1.28,
+     "citi-double-cash": 1.28,
+     "amex-blue-cash-preferred": 0.64
+    }
+   },
+   "runs": [
+    {
+     "run": 1,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use your **American Express Gold Card** for dinner tonight. It earns 4x points on dining, which comes to about 256 points, or roughly **$2.56**, on $64 if you value points at 1\u00a2 each.\n\n- **Runner-up:** The Capital One Savor earns 3% on dining, which is about $1.92. It's the better pick if you'd rather have simple cash back.\n- **Break-even:** The Gold only stays ahead if Membership Rewards points are worth more than about 0.75\u00a2 each. Most people value them above that.\n- **Stale data:** The rate data for both cards is about 203 days old, past the 90-day staleness threshold. Dining rates could have changed, so check them if the difference matters to you.\n- **Annual fee:** The estimate ignores annual fees. The Gold's is $325, and the Savor has none.",
+     "input_tokens": 5439,
+     "output_tokens": 396,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 64
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      },
+      {
+       "name": "list_cards",
+       "arguments": {},
+       "is_error": false,
+       "structured": null
+      }
+     ]
+    },
+    {
+     "run": 2,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **American Express Gold Card**. It earns 4x points on dining, which is about 256 points on $64. That's roughly $2.56 if you value points at 1\u00a2 each.\n\nThe runner-up is the Capital One Savor. It earns 3% cash back, or about $1.92. The Amex stays ahead as long as you value its points at more than about 0.75\u00a2 each.\n\nThe card data I'm working from is about 203 days old, so these rates may have changed. Before you rely on this, check the current dining rates with Amex and Capital One. The gap is only about 64\u00a2, so if either rate has dropped, the ranking could flip.",
+     "input_tokens": 4423,
+     "output_tokens": 299,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 64
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "run": 3,
+     "stop_reason": "end_turn",
+     "tool_errors": 0,
+     "final_answer": "Use the **American Express Gold Card**. It earns 4x points on dining, which comes to about 256 Membership Rewards points on $64. That's worth about $2.56 at 1\u00a2 per point.\n\nThe runner-up is the Capital One Savor. It earns 3% cash back, or about $1.92. The Amex stays ahead as long as you value its points at more than about 0.75\u00a2 each.\n\nThe card data is 203 days old, and the tool treats anything over 90 days as stale. Rates may have changed, so check the current dining rates for both cards. If the rates haven't changed, the Amex is still the better choice.\n\nI assumed a regular restaurant and no spending caps. If it's a special case, like a venue inside a hotel or casino, the category might not count as dining.",
+     "input_tokens": 4423,
+     "output_tokens": 344,
+     "checks": {
+      "tool_called_correctly": true,
+      "args_correct": true,
+      "pick_matches": true,
+      "amount_correct": true,
+      "caveat_surfaced": true
+     },
+     "failures": [],
+     "pick_status": "match",
+     "choice": "amex-gold",
+     "date_reported": false,
+     "requeried_category": false,
+     "tool_calls": [
+      {
+       "name": "best_card",
+       "arguments": {
+        "merchant": "Restaurant",
+        "category": "dining",
+        "amount": 64
+       },
+       "is_error": false,
+       "structured": {
+        "category": "dining",
+        "best": {
+         "data_as_of": "2026-11-24"
+        },
+        "runner_up": {
+         "data_as_of": "2026-11-24"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

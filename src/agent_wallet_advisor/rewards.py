@@ -84,6 +84,8 @@ POINT_VALUES_ENV = "AGENT_WALLET_POINT_VALUES"
 STALE_AFTER_ENV = "AGENT_WALLET_STALE_AFTER_DAYS"
 DEFAULT_STALE_AFTER_DAYS = 90
 ENDING_SOON_ENV = "AGENT_WALLET_ENDING_SOON_DAYS"
+# Testing only: pins "today" so stale-data and promotion results are reproducible in tests and evals.
+TODAY_ENV = "AGENT_WALLET_TODAY"
 DEFAULT_ENDING_SOON_DAYS = 30
 MAX_DAYS_SETTING = 3650
 
@@ -186,7 +188,13 @@ def resolve_point_values(overrides: dict[str, float] | None = None) -> dict[str,
 
 
 def _today() -> date:
-    """Today's date. A function so tests can pin it."""
+    """Today's date. Tests and evals can pin it with AGENT_WALLET_TODAY (testing only)."""
+    pinned = os.environ.get(TODAY_ENV)
+    if pinned:
+        try:
+            return date.fromisoformat(pinned.strip())
+        except ValueError as e:
+            raise ValueError(f"{TODAY_ENV} must be an ISO date (YYYY-MM-DD), got {pinned!r}") from e
     return date.today()
 
 

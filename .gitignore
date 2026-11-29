@@ -15,9 +15,13 @@ wheels/
 .idea/
 .DS_Store
 
-# Local secrets (none needed today; keep it that way)
+# Local secrets. Only the evals need one (ANTHROPIC_API_KEY); the server needs none.
 .env
 .env.*
+!.env.example
 
 # Claude Code per-user settings (.mcp.json is shared and committed)
-.claude/settings.local.json
+.claude/
+
+# Eval transcripts (summaries in evals/results/ are committed)
+evals/results/raw/

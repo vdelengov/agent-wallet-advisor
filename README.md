@@ -197,6 +197,71 @@ The `explanation` text always ends with "Rates as of YYYY-MM-DD.", using the old
 
 `stale_after_days` is 90 by default, set per server with the `AGENT_WALLET_STALE_AFTER_DAYS` env var, or per call with the `stale_after_days` argument. When a recommended card is stale, the result has a top-level `warning` naming the card, the reason and the `source_url` to check, so the agent can tell the user or verify before paying.
 
+## Evals
+
+`evals/` measures whether an AI agent uses this server correctly. A harness starts the server over stdio, gives its tools to Claude through the Anthropic Messages API with a neutral system prompt ("You are a helpful shopping assistant. Use the available tools when relevant."), runs the tool loop to a final answer, and scores the answer deterministically.
+
+**Only the evals need an API key.** The MCP server itself needs none.
+
+### What's measured
+
+23 synthetic scenarios: simple categories, merchant only, a limited wallet, a used-up cap, the user's own point value, stale data (with a pinned date), a booking-channel bonus the data doesn't model, ambiguous merchants, and 3 questions that need no tool. Expected cards and amounts are computed from `rewards.py`, not typed in.
+
+| Check | Passes when |
+|---|---|
+| `tool_called_correctly` | `best_card` is called when it should be, and no tool is called for the 3 off-topic questions |
+| `args_correct` | the first `best_card` call has the right amount, category (as the server resolves it), wallet and point values |
+| `pick_matches` | the answer recommends the expected card. Going against it fails, except where a scenario allows a specific alternative |
+| `amount_correct` | the recommended card's reward appears in a sentence about that card (dollar figures from the user's prompt are ignored) |
+| `caveat_surfaced` | on stale data, the answer says the data is old or may have changed. A generic "verify with your issuer" doesn't count |
+
+Two informational rates are reported but not scored: whether the answer gives the data date, and whether the agent re-queried with a different category. `--judge` adds a light LLM review of missed caveats and of overrides; it is recorded for review and only overrules the keyword check for caveats.
+
+### Run it
+
+```bash
+cp .env.example .env              # then add your key: ANTHROPIC_API_KEY=...
+uv sync --extra evals
+uv run --env-file .env python -m evals.run --runs 1 --max-usd 0.50
+```
+
+The default is 3 runs per scenario on `claude-haiku-5-5` (`--model` to change it). `--max-usd` (default 3) is a hard cap: before each API call, the harness adds a worst-case estimate of that call to the spend so far and stops, saving partial results, if the total would pass the cap. `--dry-run` lists the scenarios and estimates the cost without calling the API. `python -m evals.rescore <results.json>` re-scores a saved run with the current rules, and `python -m evals.compare <a.json> <b.json>` builds a side-by-side table; neither calls the API.
+
+Results go to `evals/results/<date>-<model>.json` and `.md`. Raw transcripts go to `evals/results/raw/`, which is not committed.
+
+### Latest results (2026-11-29, 3 runs per scenario)
+
+| Check | Claude Haiku 5.5 | Claude Sonnet 5.5 |
+|---|---|---|
+| `tool_called_correctly` | 69/69 (100%) | 69/69 (100%) |
+| `args_correct` | 60/60 (100%) | 57/60 (95%) |
+| `pick_matches` | 56/60 (93%) | 59/60 (98%) |
+| `amount_correct` | 56/60 (93%) | 59/60 (98%) |
+| `caveat_surfaced` | 6/6 (100%) | 6/6 (100%) |
+| **All checks passed** | **65/69 (94%)** | **66/69 (96%)** |
+| Answer gives the data date (informational) | 0/60 | 6/60 |
+| Re-queried with a different category (informational) | 4/60 | 0/60 |
+| Estimated cost | $0.05 | $0.93 |
+
+Per-scenario results: [comparison](evals/results/2026-11-29-comparison.md), [Haiku](evals/results/2026-11-29-claude-haiku-5-5.md), [Sonnet](evals/results/2026-11-29-claude-sonnet-5-5.md).
+
+**How to read this:** 23 scenarios × 3 runs is a small sample, so a difference of a few runs between the models isn't meaningful. The clearer differences are cost, the re-query rate and how often the answer gives the data date.
+
+### Notable findings
+
+- **The data date rarely reaches the user.** `best_card`'s explanation always ends with "Rates as of YYYY-MM-DD." Haiku gave the date in none of 60 answers and Sonnet in 6. On stale data, both models passed the warning on every time, usually as the data's age ("97 days old"). When the data is fresh, the user doesn't see how current it is.
+- **Warehouse clubs and superstores.** The server maps Costco and Target to `other`. In 4 of 6 Costco and Target runs, Haiku called `best_card` again with `groceries` and recommended Blue Cash Preferred, whose grocery bonus excludes warehouse clubs and superstores (listed in `cards.json`, but not returned by `best_card`). Sonnet passed `groceries` in its first call on all 3 Costco runs; it then recommended Active Cash in 2 runs and, in 1, a card that isn't in the data.
+- **Direct airline booking.** For a flight booked directly on delta.com, all 6 runs recommended the tool's pick (Active Cash, $12.80). None mentioned that the Amex Gold earns 3x on flights booked directly with airlines. That bonus is listed under the card's `not_modeled` notes, which `best_card` doesn't return.
+
+### Scoring changes
+
+The first scoring pass, on the Haiku run, was too lenient: it passed every `pick_matches` and `amount_correct` check. After reviewing the answers, the rules were tightened: an answer that goes against the expected card fails unless the scenario allows that alternative; the amount must be the reward of the card the answer recommends; arguments are scored on the first `best_card` call; and the recommended card is taken from the sentence that makes the recommendation. Both runs were re-scored from their saved answers with the same rules, and the results above use them.
+
+### Not yet covered (v1)
+
+- **Expired promotions and promotions ending soon.** The server handles both (`valid_until`, `ending_soon`), but no card in `cards.json` has a dated rule or promotion today, so there is nothing real to test against. The server also has no option to load other card data. These scenarios will be added once the data has a dated rule, or once there is a test-only way to load fixture data.
+- **Scoring limits.** Which card an answer recommends is found from its wording (recommendation sentences, skipping ones that reject a card or report the tool's pick). An answer that recommends no card from the data is still recorded with the first card it names.
+
 ## Project layout
 
 ```
@@ -208,6 +273,14 @@ tests/
   test_rewards.py   math, caps, point values, wallet and category edge cases
   test_data.py      schema checks on cards.json
   test_server.py    end-to-end over MCP with the SDK's in-process client
+  test_evals_scoring.py  eval answer key and scoring (no API calls)
+evals/
+  scenarios.json    eval scenarios (synthetic)
+  run.py            harness: MCP client + Messages API tool loop, budget cap, reports
+  scoring.py        answer key from rewards.py, deterministic checks
+  rescore.py        re-score a saved run (no API calls)
+  compare.py        side-by-side table of saved runs (no API calls)
+  results/          summary JSON and tables (raw transcripts are not committed)
 ```
 
 ## Limitations
@@ -230,8 +303,7 @@ tests/
 6. **Agent-side verification via `source_url` when stale**: when the data is past `stale_after_days`, the agent checks the issuer page before trusting the recommendation.
 7. **Scheduled refresh job** that re-checks issuer pages and opens a PR with any changes for human review.
 8. Quarterly check of the CFPB credit card agreement database to flag fee and pricing changes (covers terms and fees, not reward rates).
-
-Built with [Claude Code](https://claude.com/claude-code).
+9. **Return exclusion and `not_modeled` notes relevant to the request in `best_card`'s output**, for example that a card's grocery bonus excludes warehouse clubs, or that a card earns more on flights booked directly with the airline. The evals show agents don't surface these on their own.
 
 ## License
 
