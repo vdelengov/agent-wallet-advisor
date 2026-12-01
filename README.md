@@ -12,6 +12,12 @@ Agent: "Buying $120 of groceries at Whole Foods. Which card?"
      Rates as of 2026-11-24.
 ```
 
+## At a glance
+
+- **What it does:** given a merchant, category and amount, `best_card` returns the card that earns the most, the dollar estimate and the runner-up.
+- **Eval headline:** 23 scenarios × 3 runs. Claude Haiku 5.5 passed every check in 94% of runs and Claude Sonnet 5.5 in 96%, at about $0.05 vs $0.93.
+- **Main finding:** agents act on what `best_card` returns. Notes kept in `cards.json` but not returned, such as the warehouse-club exclusion on Amex grocery bonuses and the Amex Gold's 3x on flights booked directly with airlines, didn't reach the answers from the tool. See [Notable findings](#notable-findings).
+
 ## Why this matters
 
 Agentic commerce means the agent, not the person, will increasingly fill in the payment method at checkout. People already juggle "use this card for groceries, that one for dining" in their heads. An agent can't do that unless the reward rules are **machine-readable** and exposed as a tool it can call.
